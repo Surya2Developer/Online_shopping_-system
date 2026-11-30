@@ -170,10 +170,10 @@ if(isset($_POST["gethomeProduct"])){
     
 if(isset($_POST["get_seleted_Category"]) ||  isset($_POST["search"])){
 	if(isset($_POST["get_seleted_Category"])){
-		$id = $_POST["cat_id"];
+		$id = mysqli_real_escape_string($con, $_POST["cat_id"]);
 		$sql = "SELECT * FROM products,categories WHERE product_cat = '$id' AND product_cat=cat_id";
 	}else {
-		$keyword = $_POST["keyword"];
+		$keyword = mysqli_real_escape_string($con, $_POST["keyword"]);
 		$sql = "SELECT * FROM products,categories WHERE product_cat=cat_id AND product_keywords LIKE '%$keyword%'";
 	}
 	
